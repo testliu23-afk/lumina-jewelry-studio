@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f6f4ef">
+  <meta name="description" content="LUMINA 珠宝 AI 视觉工作台">
+  <title>LUMINA · 珠宝视觉工作台</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css?v=15">
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+
+  <section class="auth-screen" id="authScreen">
+    <div class="auth-visual">
+      <a class="brand auth-brand" href="#"><span class="brand-mark">L</span><span><b>LUMINA</b><small>JEWELRY STUDIO</small></span></a>
+      <div class="auth-visual-copy">
+        <span class="hero-kicker">PRIVATE BRAND WORKSPACE</span>
+        <h1>从一件珠宝，<br>到一整套品牌视觉。</h1>
+        <p>为珠宝团队打造的 AI 影像与社媒工作流。你的商品、素材与发布凭证都留在自己的工作区。</p>
+        <div class="auth-proof"><span>01<br><small>商品保真</small></span><span>02<br><small>批量创作</small></span><span>03<br><small>安全发布</small></span></div>
+      </div>
+      <img src="/assets/jewelry-hero.png" alt="LUMINA 珠宝工作室">
+    </div>
+    <div class="auth-panel">
+      <form class="auth-card" id="authForm">
+        <span class="eyebrow" id="authEyebrow">SECURE ACCESS</span>
+        <h2 id="authTitle">&#30331;&#24405;&#21697;&#29260;&#24037;&#20316;&#21306;</h2>
+        <p id="authDescription">&#20351;&#29992;&#31649;&#29702;&#21592;&#36134;&#21495;&#32487;&#32493;&#36827;&#20837; LUMINA&#12290;</p>
+        <label id="authUsernameField"><span id="authUsernameLabel">&#36134;&#21495;</span><input id="authUsername" autocomplete="username" required placeholder="&#35831;&#36755;&#20837;&#36134;&#21495;"></label>
+        <label><span id="authPasswordLabel">&#23494;&#30721;</span><div class="password-field"><input id="authPassword" type="password" autocomplete="current-password" required placeholder="&#35831;&#36755;&#20837;&#23494;&#30721;"><button type="button" data-toggle-password="authPassword">&#26174;&#31034;</button></div></label>
+        <label id="confirmPasswordField" hidden>&#30830;&#35748;&#23494;&#30721;<div class="password-field"><input id="authPasswordConfirm" type="password" autocomplete="new-password" placeholder="&#20877;&#27425;&#36755;&#20837;&#23494;&#30721;"><button type="button" data-toggle-password="authPasswordConfirm">&#26174;&#31034;</button></div></label>
+        <div class="password-hint" id="passwordHint" hidden><span></span>&#33267;&#23569; 10 &#20301;&#65292;&#21516;&#26102;&#21253;&#21547;&#23383;&#27597;&#21644;&#25968;&#23383;</div>
+        <div class="default-admin-hint" id="defaultAdminHint"><span>&#40664;&#35748;&#31649;&#29702;&#21592;</span><code>admin</code><i>/</i><code>Admin@123456</code></div>
+        <button class="primary-button auth-submit" id="authSubmit" type="submit"><span>&#30331;&#24405;&#24037;&#20316;&#21306;</span><small>&#8594;</small></button>
+        <p class="auth-switch" id="authSwitch">&#36824;&#27809;&#26377;&#36134;&#21495;&#65311;<button type="button" id="authSwitchButton">&#27880;&#20876;&#36134;&#21495;</button></p>
+        <p class="auth-security">&#36134;&#21495;&#23494;&#30721;&#20165;&#25552;&#20132;&#21040;&#24403;&#21069;&#26381;&#21153;&#22120;&#65307;&#30331;&#24405;&#20250;&#35805;&#20351;&#29992; HttpOnly Cookie&#12290;</p>
+      </form>
+    </div>
+  </section>
+
+  <div class="app-shell" id="appShell" hidden>
+    <aside class="sidebar" aria-label="主导航">
+      <a class="brand" href="#studio" aria-label="LUMINA 首页">
+        <span class="brand-mark">L</span>
+        <span><b>LUMINA</b><small>JEWELRY STUDIO</small></span>
+      </a>
+
+      <nav class="nav-list">
+        <button class="nav-item active" data-view="studio" type="button">
+          <svg viewBox="0 0 24 24"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4h13A1.5 1.5 0 0 1 20 5.5v13a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 18.5zM8 4v16M8 10h12"/></svg>
+          <span>创作台</span>
+        </button>
+        <button class="nav-item" data-view="video" type="button">
+          <svg viewBox="0 0 24 24"><path d="M5 6.5h9a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2zM16 10l5-3v10l-5-3z"/></svg>
+          <span>视频生成</span>
+        </button>
+        <button class="nav-item" data-view="library" type="button">
+          <svg viewBox="0 0 24 24"><path d="M4 7.5h16v12H4zM7 4h10M8 11l2.5 2.5L14 10l4 5"/></svg>
+          <span>素材库</span><em id="assetCountBadge">0</em>
+        </button>
+        <button class="nav-item" data-view="publish" type="button">
+          <svg viewBox="0 0 24 24"><path d="m4 13 16-9-6.5 16-2.6-6.9zM10.9 13.1 20 4"/></svg>
+          <span>发布中心</span>
+        </button>
+        <button class="nav-item" data-view="settings" type="button">
+          <svg viewBox="0 0 24 24"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7zM19 13.8l1.2 1-.9 2.2-1.6-.1-1.6 1.6.1 1.6-2.2.9-1-1.2h-2L10 21l-2.2-.9.1-1.6-1.6-1.6-1.6.1-.9-2.2 1.2-1v-2l-1.2-1 .9-2.2 1.6.1 1.6-1.6-.1-1.6L10 4.6l1 1.2h2l1-1.2 2.2.9-.1 1.6 1.6 1.6 1.6-.1.9 2.2-1.2 1z"/></svg>
+          <span>连接设置</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-note">
+        <span class="spark">✦</span>
+        <p><b>灵感，不止一种光</b><br>从商品图到社媒大片，一次完成。</p>
+      </div>
+      <button class="sidebar-profile" id="profileButton" type="button">
+        <span class="avatar">YS</span>
+        <span><b id="sidebarUsername">管理员</b><small>品牌工作区</small></span>
+        <i>•••</i>
+      </button>
+    </aside>
+
+    <header class="mobile-header">
+      <a class="brand" href="#studio"><span class="brand-mark">L</span><span><b>LUMINA</b><small>JEWELRY STUDIO</small></span></a>
+      <button id="mobileStatus" class="status-pill" type="button"><i></i><span>生产配置检查</span></button>
+    </header>
+
+    <main class="content">
+      <header class="topbar">
+        <div>
+          <span class="eyebrow">AI VISUAL ATELIER</span>
+          <h1 id="pageTitle">上午好，准备开始创作了吗？</h1>
+        </div>
+        <div class="top-actions">
+          <button id="connectionStatus" class="status-pill" type="button"><i></i><span>正在检查连接</span></button>
+          <button class="icon-button" id="helpButton" type="button" aria-label="使用说明">?</button>
+        </div>
+      </header>
+
+      <section id="studioView" class="view active" aria-labelledby="studio-title">
+        <h2 id="studio-title" class="sr-only">珠宝 AI 创作台</h2>
+        <div class="hero-card">
+          <img src="/assets/jewelry-hero.png" alt="香槟金戒指与项链的珠宝静物摄影">
+          <div class="hero-overlay"></div>
+          <div class="hero-copy">
+            <span class="hero-kicker">NEW · JEWELRY AI STUDIO</span>
+            <h2>让每一件珠宝，<br><em>拥有自己的光。</em></h2>
+            <p>保留材质、镶嵌与轮廓，快速生成精修图、细节图、上身图和社媒视觉。</p>
+            <button class="soft-button" id="startCreating" type="button">开始一次创作 <span>→</span></button>
+          </div>
+        </div>
+
+        <div class="section-heading" id="creationAnchor">
+          <div><span>01</span><h2>新建视觉方案</h2></div>
+          <p>建议使用清晰、无遮挡、长边 1000px 以上的商品正面图</p>
+        </div>
+
+        <section class="recipe-strip" aria-label="珠宝创作配方">
+          <div class="recipe-intro"><span class="eyebrow">START WITH A LOOK</span><h3>从品牌配方开始</h3><p>先选氛围，再微调商品信息；也可以保持自定义。</p></div>
+          <button class="recipe-card selected" data-recipe="custom" type="button"><span class="recipe-swatch custom">✦</span><p><b>自定义创作</b><small>完全按照你的想法</small></p></button>
+          <button class="recipe-card" data-recipe="pearl" type="button"><span class="recipe-swatch pearl"></span><p><b>珠光白境</b><small>电商精修 · 1:1</small></p></button>
+          <button class="recipe-card" data-recipe="gold" type="button"><span class="recipe-swatch gold"></span><p><b>鎏金夜色</b><small>品牌海报 · 4:5</small></p></button>
+          <button class="recipe-card" data-recipe="editorial" type="button"><span class="recipe-swatch editorial"></span><p><b>自然佩戴</b><small>社媒上身 · 4:5</small></p></button>
+        </section>
+
+        <div class="creation-grid">
+          <section class="panel upload-panel">
+            <div class="panel-label"><span>商品原图</span><b>必填</b></div>
+            <label class="drop-zone" id="dropZone" for="productImage">
+              <input id="productImage" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+              <div class="upload-empty" id="uploadEmpty">
+                <span class="upload-gem">
+                  <svg viewBox="0 0 48 48"><path d="m12 17 6-7h12l6 7-12 22zM12 17h24M18 10l6 7 6-7M18 17l6 22 6-22"/></svg>
+                </span>
+                <h3>拖入珠宝商品图</h3>
+                <p>或点击选择文件 · JPG / PNG / WEBP · 最大 20MB</p>
+                <span class="select-file">选择图片</span>
+              </div>
+              <div class="upload-preview" id="uploadPreview" hidden>
+                <img id="previewImage" alt="待处理商品图预览">
+                <span class="image-quality"><i></i> 清晰度良好</span>
+                <button id="removeImage" type="button" aria-label="移除图片">×</button>
+              </div>
+            </label>
+            <div class="reference-row">
+              <label class="mini-upload" for="personImage">
+                <input id="personImage" type="file" accept="image/*" hidden>
+                <button class="mini-remove" data-remove-ref="person" type="button" aria-label="Remove person image">x</button>
+                <span>＋</span><p><b>人物图</b><small>上身图选填</small></p>
+              </label>
+              <label class="mini-upload" for="referenceImage">
+                <input id="referenceImage" type="file" accept="image/*" hidden>
+                <button class="mini-remove" data-remove-ref="reference" type="button" aria-label="Remove reference image">x</button>
+                <span>＋</span><p><b>风格参考</b><small>背景 / 构图选填</small></p>
+              </label>
+            </div>
+          </section>
+
+          <section class="panel config-panel">
+            <div class="panel-label"><span>商品信息</span><b>必填</b></div>
+            <div class="field-row two">
+              <label>商品名称<input id="productName" type="text" placeholder="例如：晨雾水滴钻戒"></label>
+              <label>品类<select id="category"><option>戒指</option><option>项链</option><option>耳饰</option><option>手链</option><option>胸针</option><option>其他珠宝</option></select></label>
+            </div>
+            <div class="field-row two">
+              <label>材质<input id="material" type="text" placeholder="18K 金 / 钻石 / 珍珠"></label>
+              <label>主色调<input id="color" type="text" placeholder="香槟金、冰白"></label>
+            </div>
+            <label>核心卖点<textarea id="sellingPoints" rows="2" placeholder="例如：手工微镶、轻盈贴合、通透火彩"></textarea></label>
+
+            <div class="divider"></div>
+            <div class="field-title"><span>想生成什么？</span><small>可多选</small></div>
+            <div class="chip-grid" id="outputTypes">
+              <button class="choice-chip selected" data-type="精修图" type="button"><span>✦</span><b>精修图</b><small>白底 / 场景</small></button>
+              <button class="choice-chip selected" data-type="细节图" type="button"><span>⌕</span><b>细节图</b><small>材质 / 工艺</small></button>
+              <button class="choice-chip" data-type="上身图" type="button"><span>♙</span><b>上身图</b><small>模特佩戴</small></button>
+              <button class="choice-chip selected" data-type="宣传图" type="button"><span>◫</span><b>宣传图</b><small>海报 / 社媒</small></button>
+            </div>
+
+            <div class="field-row four compact-fields">
+              <label>视觉风格<select id="visualStyle"><option>轻奢杂志</option><option>高级极简</option><option>自然柔光</option><option>暗调鎏金</option><option>法式复古</option></select></label>
+              <label>生图连接<select id="imageConnection"><option value="">等待配置</option></select></label>
+              <label>模型<select id="model"><option value="">等待识别模型</option></select></label>
+              <label>画面比例<select id="ratio"><option value="1:1">1:1 方图</option></select></label>
+              <label>生成张数<select id="imageCount"><option value="1">1 张</option><option value="2">2 张</option><option value="3">3 张</option><option value="4">4 张</option><option value="5">5 张</option><option value="6">6 张</option><option value="7">7 张</option><option value="8">8 张</option><option value="9">9 张</option></select></label>
+            </div>
+            <button class="primary-button" id="generateButton" type="button"><span class="button-spark">✦</span><span>生成珠宝视觉</span><small>预计 1-3 分钟</small></button>
+          </section>
+        </div>
+
+        <section id="generationProgress" class="progress-panel" hidden>
+          <div class="progress-orbit"><span>✦</span></div>
+          <div class="progress-copy">
+            <span class="eyebrow">CRAFTING YOUR VISUALS</span>
+            <h3>正在雕琢光影与细节...</h3>
+            <p id="progressMessage">正在锁定珠宝轮廓、材质与镶嵌特征</p>
+            <div class="progress-track"><i id="progressBar"></i></div>
+          </div>
+          <strong id="progressPercent">8%</strong>
+        </section>
+
+        <section id="resultsSection" class="results-section" hidden>
+          <div class="section-heading">
+            <div><span>02</span><h2>本次生成结果</h2><em id="qualityScore">质检 96</em></div>
+            <div class="heading-actions"><button class="ghost-button" id="selectAllResults" type="button">全选</button><button class="dark-button" id="toPublish" type="button">去发布 <span>→</span></button></div>
+          </div>
+          <div class="results-grid" id="resultsGrid"></div>
+        </section>
+      </section>
+
+      <section id="libraryView" class="view" aria-labelledby="libraryTitle">
+        <div class="view-heading">
+          <div><span class="eyebrow">ASSET LIBRARY</span><h2 id="libraryTitle">品牌素材库</h2><p>集中管理生成结果，为下一次发布快速复用。</p></div>
+          <button class="primary-button small" data-go-studio type="button">＋ 新建创作</button>
+        </div>
+        <div class="filter-bar">
+          <div class="search-box">⌕ <input id="assetSearch" type="search" placeholder="搜索商品或素材"></div>
+          <div class="filter-chips"><button class="active" data-filter="全部">全部</button><button data-filter="精修图">精修图</button><button data-filter="细节图">细节图</button><button data-filter="上身图">上身图</button><button data-filter="宣传图">宣传图</button><button data-filter="视频">视频</button></div>
+        </div>
+        <div class="library-grid" id="libraryGrid"></div>
+        <div class="empty-state" id="libraryEmpty">
+          <span>◇</span><h3>这里还没有素材</h3><p>完成第一次生成后，满意的图片会自动收藏到这里。</p><button class="soft-button" data-go-studio type="button">开始创作 →</button>
+        </div>
+      </section>
+
+      <section id="videoView" class="view" aria-labelledby="videoTitle">
+        <div class="view-heading">
+          <div><span class="eyebrow">VIDEO GENERATION</span><h2 id="videoTitle">视频生成</h2><p>独立生成小红书视频素材，完成后自动进入素材库和发布中心。</p></div>
+          <button class="primary-button small" data-view="publish" type="button">去发布中心</button>
+        </div>
+        <div class="video-workbench">
+          <section class="panel video-compose-panel">
+            <div class="panel-label"><span>视频参数</span><b>超模视频模型</b></div>
+            <label>视频提示词<textarea id="videoPagePrompt" rows="6" placeholder="例如：绿宝石戒指在柔光中缓慢旋转，微距质感，高级珠宝广告，背景干净，光影高级"></textarea></label>
+            <div class="field-row two">
+              <label>视频连接<select id="videoPageConnection"><option value="">等待配置</option></select></label>
+              <label>视频模型<select id="videoPageModel"><option value="seedance2-fast">seedance2-fast</option><option value="seedance2">seedance2</option><option value="seedance2-mini">seedance2-mini</option></select></label>
+            </div>
+            <div class="field-row two">
+              <label>视频尺寸<select id="videoPageSize"><option value="480p">480p</option><option value="720p">720p</option><option value="1080p">1080p</option><option value="4k">4K</option></select></label>
+              <label>视频时长<input id="videoPageSeconds" type="number" min="4" max="15" step="1" value="5"></label>
+            </div>
+            <div class="video-reference-panel">
+              <div class="publish-assets-head"><span>参考素材</span><small>本地上传：参考图最多 9 张，参考视频最多 3 个，参考音频最多 3 个</small></div>
+              <div class="video-reference-grid uploads-only">
+                <label class="publish-video-upload">上传参考图<input id="videoReferenceImageFile" type="file" accept="image/png,image/jpeg,image/webp" multiple hidden><span>选择图片</span></label>
+                <label class="publish-video-upload">上传参考视频<input id="videoReferenceVideoFile" type="file" accept="video/mp4,video/quicktime,video/webm,video/x-m4v" multiple hidden><span>选择视频</span></label>
+                <label class="publish-video-upload">上传参考音频<input id="videoReferenceAudioFile" type="file" accept="audio/mpeg,audio/wav,audio/mp4,audio/aac,audio/ogg" multiple hidden><span>选择音频</span></label>
+              </div>
+              <div class="video-reference-list" id="videoReferenceList"></div>
+            </div>
+            <button class="primary-button" id="generatePageVideoButton" type="button"><span>生成视频素材</span><small>完成后自动保存到素材库</small></button>
+          </section>
+          <section class="panel video-results-panel">
+            <div class="panel-label"><span>本次视频结果</span><b>可直接发布</b></div>
+            <div class="video-results-grid" id="videoResultsGrid"></div>
+            <div class="empty-state compact" id="videoResultsEmpty"><span>◇</span><h3>还没有视频素材</h3><p>填写提示词并生成后，视频会出现在这里和素材库中。</p></div>
+          </section>
+        </div>
+      </section>
+      <section id="publishView" class="view" aria-labelledby="publishTitle">
+        <div class="view-heading">
+          <div><span class="eyebrow">SOCIAL PUBLISHING</span><h2 id="publishTitle">发布中心</h2><p>一次编排，同步发布到品牌社媒账号。</p></div>
+          <span class="safe-note">◉ 发布前需人工确认</span>
+        </div>
+        <div class="publish-grid">
+          <section class="panel publish-compose">
+            <div class="panel-label"><span>发布内容</span><b>可编辑</b></div>
+            <label>标题<input id="postTitle" type="text" maxlength="60" placeholder="为这组珠宝视觉写一个标题"></label>
+            <label>正文<textarea id="postContent" rows="7" placeholder="分享灵感、材质与佩戴体验…"></textarea></label>
+            <label>话题标签<input id="postTags" type="text" placeholder="#珠宝设计 #今日穿搭 #轻奢珠宝"></label>
+            <div class="copy-actions">
+              <button class="dark-button" id="generateCopyButton" type="button">根据素材生成文案</button>
+              <button class="ghost-button" id="configureLlmButton" type="button">配置 LLM</button>
+              <small id="copyGenerateStatus"></small>
+            </div>
+            <section class="publish-media-module image-publish-module">
+              <div class="publish-module-head">
+                <div><span>图片发布</span><small>从素材库选择已生成或上传的图片</small></div>
+                <button data-go-library type="button">管理素材库</button>
+              </div>
+              <div class="publish-assets-head"><span>已选图片</span></div>
+              <div class="publish-assets" id="publishAssets"></div>
+              <div class="publish-assets-head"><span>素材库图片</span><small>点击图片选择 / 取消</small></div>
+              <div class="publish-picker" id="publishPicker"></div>
+            </section>
+            <section class="publish-media-module video-publish-module">
+              <div class="publish-module-head">
+                <div><span>视频发布</span><small>支持本地上传，也可以从素材库视频中选择</small></div>
+                <button data-go-library type="button">管理素材库</button>
+              </div>
+              <label class="publish-video-upload">添加本地视频
+                <input id="publishVideoInput" type="file" accept="video/mp4,video/quicktime,video/webm,video/x-m4v" hidden>
+                <span>选择视频</span>
+              </label>
+              <div class="publish-assets-head"><span>已选视频</span></div>
+              <div class="publish-assets video-assets" id="publishVideoAssets"></div>
+              <div class="publish-assets-head"><span>素材库视频</span><small>点击视频选择 / 取消</small></div>
+              <div class="publish-picker video-picker" id="publishVideoPicker"></div>
+            </section>
+            <div class="publish-video-generator">
+              <div class="publish-assets-head"><span>AI 生成视频</span><small>按超模视频接口参数提交</small></div>
+              <textarea id="videoPrompt" rows="3" placeholder="输入视频提示词，例如：绿宝石戒指在柔光中缓慢旋转，微距质感，高级珠宝广告"></textarea>
+              <div class="field-row three">
+                <label>视频模型<select id="videoModel"><option value="seedance2-fast">seedance2-fast</option><option value="seedance2">seedance2</option><option value="seedance2-mini">seedance2-mini</option></select></label>
+                <label>视频尺寸<select id="videoSize"><option value="720x1280">720x1280</option><option value="1280x720">1280x720</option><option value="1024x1024">1024x1024</option></select></label>
+                <label>时长<select id="videoSeconds"><option value="5">5 秒</option><option value="10">10 秒</option></select></label>
+              </div>
+              <button class="ghost-button" id="generateVideoButton" type="button">生成视频素材</button>
+            </div>
+          </section>
+          <aside class="publish-sidebar">
+            <section class="panel channel-panel">
+              <div class="panel-label"><span>发布渠道</span><small>可多选</small></div>
+              <label class="channel-card disabled"><input type="checkbox" value="xiaohongshu" disabled><span class="channel-icon xhs">RED</span><span><b>小红书</b><small id="xhsChannelState">等待连接企业适配器</small></span><i>✓</i></label>
+              <label class="channel-card disabled"><input type="checkbox" value="facebook" disabled><span class="channel-icon fb">f</span><span><b>Facebook</b><small id="fbChannelState">等待连接主页</small></span><i>✓</i></label>
+            </section>
+            <section class="panel timing-panel">
+              <div class="panel-label"><span>发布时间</span></div>
+              <div class="segmented"><button class="active" data-mode="now" type="button">立即发布</button><button data-mode="schedule" type="button">定时发布</button></div>
+              <label id="scheduleField" hidden>预约时间<input id="scheduleAt" type="datetime-local"></label>
+              <button class="primary-button" id="publishButton" type="button"><span>确认并发布</span><small>发布前再次检查内容</small></button>
+              <p class="publish-disclaimer">生产模式不会模拟成功；平台凭证缺失或接口失败时，发布会被直接阻止并显示真实错误。</p>
+            </section>
+          </aside>
+        </div>
+        <section class="jobs-panel">
+          <div class="section-heading"><div><span>03</span><h2>发布记录</h2></div><button class="ghost-button" id="refreshJobs" type="button">刷新</button></div>
+          <div id="jobsList" class="jobs-list"></div>
+        </section>
+      </section>
+
+      <section id="settingsView" class="view" aria-labelledby="settingsTitle">
+        <div class="view-heading">
+          <div><span class="eyebrow">WORKSPACE SETUP</span><h2 id="settingsTitle">工作区配置</h2><p>登录后在这里完成生产服务配置；已保存的密钥不会返回浏览器。</p></div>
+          <button class="dark-button settings-save-all" id="saveAllSettings" type="button">保存全部配置</button>
+        </div>
+        <div class="setup-progress">
+          <div class="complete"><span>✓</span><p><b>管理员账户</b><small>访问保护已启用</small></p></div><i></i>
+          <div data-setup-step="image"><span>2</span><p><b>图片生成</b><small>智能体 Code API</small></p></div><i></i>
+          <div data-setup-step="publish"><span>3</span><p><b>社媒发布</b><small>小红书与 Facebook</small></p></div>
+        </div>
+        <div class="settings-grid">
+          <article class="connection-card config-card image-connections-card" data-service="image">
+            <div class="config-card-head"><div class="connection-logo ai">✦</div><div><span class="connection-state">检测中</span><h3>智能体 Code 生图连接</h3><p>可保存多个密钥；每个密钥会独立识别模型，创作台只显示当前模型支持的比例。</p></div></div>
+            <div class="image-connections-toolbar"><p id="imageConnectionsSummary">尚未配置生图连接</p><button class="soft-button" id="addImageConnection" type="button">＋ 添加密钥</button></div>
+            <div class="image-connections-list" id="imageConnectionsList"></div>
+          </article>
+          <article class="connection-card config-card" data-service="llm">
+            <div class="config-card-head"><div class="connection-logo ai">AI</div><div><span class="connection-state">&#26816;&#27979;&#20013;</span><h3>LLM &#25991;&#26696;&#29983;&#25104;</h3><p>&#29992;&#20110;&#26681;&#25454;&#21830;&#21697;&#20449;&#24687;&#12289;&#29983;&#22270;&#20449;&#24687;&#21644;&#24050;&#36873;&#32032;&#26448;&#33258;&#21160;&#29983;&#25104;&#21457;&#24067;&#25991;&#26696;&#12290;</p></div></div>
+            <div class="config-fields">
+              <label>API Base URL<input id="settingLlmBase" type="url" autocomplete="off" placeholder="https://dashscope.aliyuncs.com/compatible-mode/v1"></label>
+              <label>&#27169;&#22411;<input id="settingLlmModel" type="text" autocomplete="off" placeholder="qwen-plus"></label>
+              <label>API Key<div class="password-field"><input id="settingLlmKey" type="password" autocomplete="new-password" placeholder="&#36755;&#20837;&#26032;&#23494;&#38053;&#65292;&#30041;&#31354;&#21017;&#20445;&#30041;&#29616;&#26377;&#23494;&#38053;"><button type="button" data-toggle-password="settingLlmKey">&#26174;&#31034;</button></div><small class="field-source" id="llmTokenSource">&#23578;&#26410;&#37197;&#32622;</small></label>
+              <div class="provider-note"><span>i</span><p>支持 OpenAI 兼容的 /chat/completions 接口；使用千问 / 阿里云百炼时，Base URL 一般填写 https://dashscope.aliyuncs.com/compatible-mode/v1，模型填写 qwen-plus。</p></div>
+            </div>
+            <div class="config-actions"><button class="ghost-button" data-test-service="llm" type="button">&#27979;&#35797;&#25991;&#26696;&#26381;&#21153;</button><button class="dark-button" data-save-service="llm" type="button">&#20445;&#23384; LLM &#37197;&#32622;</button></div>
+          </article>
+          <article class="connection-card config-card" data-service="xiaohongshu">
+            <div class="config-card-head"><div class="connection-logo xhs">RED</div><div><span class="connection-state">检测中</span><h3>小红书自动发布</h3><p>连接本地 xiaohongshu-mcp 或企业发布中转服务</p></div></div>
+            <div class="config-fields">
+              <label>发布方式<select id="settingXhsMode"><option value="mcp_http">xiaohongshu-mcp 本地服务</option><option value="enterprise_adapter">企业发布适配器</option></select></label>
+              <label>服务地址<input id="settingXhsEndpoint" type="url" autocomplete="off" placeholder="http://127.0.0.1:18060"></label>
+              <label>访问令牌<div class="password-field"><input id="settingXhsToken" type="password" autocomplete="new-password" placeholder="MCP 通常留空；企业适配器填令牌"><button type="button" data-toggle-password="settingXhsToken">显示</button></div><small class="field-source" id="xhsTokenSource">尚未配置</small></label>
+              <div class="provider-note"><span>i</span><p>MCP 模式建议无窗口启动，服务地址填本地 HTTP 地址；校验配置会在本页面显示扫码二维码。</p></div>
+            </div>
+            <div class="config-actions"><button class="ghost-button" data-test-service="xiaohongshu" type="button">校验配置</button><button class="ghost-button danger-button" id="switchXhsAccount" type="button">切换账号</button><button class="dark-button" data-save-service="xiaohongshu" type="button">保存小红书配置</button></div>
+          </article>
+          <article class="connection-card config-card" data-service="facebook">
+            <div class="config-card-head"><div class="connection-logo fb">f</div><div><span class="connection-state">检测中</span><h3>Facebook Pages</h3><p>支持官方 Graph API 或本地 Facebook MCP 发布</p></div></div>
+            <div class="config-fields">
+              <label>发布方式<select id="settingFbMode"><option value="mcp_http">facebook-mcp 本地服务</option><option value="graph_api">Graph API 官方模式</option></select></label>
+              <label>Facebook MCP 服务地址<input id="settingFbMcpEndpoint" type="url" autocomplete="off" placeholder="http://127.0.0.1:18070"></label>
+              <label>Facebook MCP 访问令牌<div class="password-field"><input id="settingFbMcpToken" type="password" autocomplete="new-password" placeholder="MCP 通常留空；有鉴权时填令牌"><button type="button" data-toggle-password="settingFbMcpToken">显示</button></div><small class="field-source" id="fbMcpTokenSource">尚未配置</small></label>
+              <div class="field-row two"><label>Graph API 版本<input id="settingFbVersion" type="text" value="v24.0" autocomplete="off"></label><label>主页 ID<input id="settingFbPageId" type="text" autocomplete="off" placeholder="Facebook Page ID"></label></div>
+              <label>主页访问令牌<div class="password-field"><input id="settingFbToken" type="password" autocomplete="new-password" placeholder="输入新令牌，留空则保留现有令牌"><button type="button" data-toggle-password="settingFbToken">显示</button></div><small class="field-source" id="fbTokenSource">尚未配置</small></label>
+              <div class="provider-note"><span>i</span><p>MCP 模式不需要 Meta 开发者凭证；Graph API 模式仍需主页 ID 和主页访问令牌。</p></div>
+            </div>
+            <div class="config-actions"><button class="ghost-button" data-test-service="facebook" type="button">测试连接</button><button class="dark-button" data-save-service="facebook" type="button">保存 Facebook 配置</button></div>
+          </article>
+        </div>
+        <section class="security-note">
+          <span>◇</span><div><h3>生产安全边界</h3><p>业务接口需要管理员登录；密码使用 PBKDF2 哈希保存，登录 Cookie 不向脚本开放。第三方密钥仅写入服务器私有配置文件或系统环境变量，返回浏览器时只提供“已配置”状态。公网部署必须启用 HTTPS。</p></div>
+          <button class="ghost-button" id="logoutButton" type="button">退出当前账号</button>
+        </section>
+      </section>
+    </main>
+
+    <nav class="mobile-nav" aria-label="移动端导航">
+      <button class="active" data-view="studio" type="button"><span>✦</span>创作</button>
+      <button data-view="library" type="button"><span>◇</span>素材</button>
+      <button data-view="publish" type="button"><span>↗</span>发布</button>
+      <button data-view="settings" type="button"><span>○</span>连接</button>
+    </nav>
+  </div>
+
+  <div class="toast-region" id="toastRegion" aria-live="polite"></div>
+  <div class="account-popover" id="accountPopover" hidden>
+    <div><span class="avatar">YS</span><p><b id="popoverUsername">管理员</b><small>管理员 · 生产工作区</small></p></div>
+    <button id="popoverSettings" type="button">工作区配置 <span>→</span></button>
+    <button id="popoverLogout" type="button">退出登录 <span>↗</span></button>
+  </div>
+  <dialog id="helpDialog">
+    <button class="dialog-close" type="button" data-close-dialog>×</button>
+    <span class="eyebrow">QUICK START</span>
+    <h2>三步完成一组珠宝视觉</h2>
+    <ol><li><span>1</span><p><b>上传与描述</b><br>上传清晰正面图，补充材质、颜色和核心卖点。</p></li><li><span>2</span><p><b>生成与挑选</b><br>系统异步生成多个用途版本，并展示质检状态。</p></li><li><span>3</span><p><b>确认与发布</b><br>选择素材、编辑文案，确认后发布或预约发布时间。</p></li></ol>
+  </dialog>
+  <dialog id="confirmDialog">
+    <button class="dialog-close" type="button" data-close-dialog>×</button>
+    <span class="eyebrow">FINAL CHECK</span><h2>确认发布这组内容？</h2>
+    <div id="confirmSummary" class="confirm-summary"></div>
+    <p id="confirmStatus" class="confirm-status"></p>
+    <div class="dialog-actions"><button class="ghost-button" type="button" data-close-dialog>返回检查</button><button class="dark-button" id="confirmPublish" type="button">确认发布</button></div>
+  </dialog>
+  <dialog id="xhsLoginDialog">
+    <button class="dialog-close" type="button" data-close-dialog>×</button>
+    <span class="eyebrow">XIAOHONGSHU LOGIN</span><h2>扫码登录小红书</h2>
+    <div class="xhs-login-box"><img id="xhsLoginQr" alt="小红书登录二维码"><p id="xhsLoginStatus">等待扫码确认…</p><p>请用小红书 App 扫码，登录成功后会自动关闭。</p></div>
+  </dialog>
+
+  <script src="/app.js?v=32" defer></script>
+</body>
+</html>
